@@ -1,0 +1,195 @@
+{{ if .IsNamedParams }}
+  {{ $.Scratch.Set "icon" (default "triangle-exclamation" (.Get "icon") ) }}
+  {{ $.Scratch.Set "title" (.Get "title") }}
+  {{ $.Scratch.Set "cardColor" (.Get "cardColor") }}
+  {{ $.Scratch.Set "iconColor" (.Get "iconColor") }}
+  {{ $.Scratch.Set "textColor" (.Get "textColor") }}
+{{ else }}
+  {{ errorf "alert-collapse shortcode requires named parameters" }}
+{{ end }}
+
+<details class="alert-collapse-container">
+  <summary class="alert-collapse-summary">
+    <div
+      {{ if not ($.Scratch.Get "cardColor") }}
+        class="alert-collapse-header flex px-4 py-3 rounded-md bg-primary-100 dark:bg-primary-900"
+      {{ else }}
+        class="alert-collapse-header flex px-4 py-3 rounded-md"
+        style="background-color: {{ $.Scratch.Get "cardColor" }}"
+      {{ end }}
+      >
+      <span
+        {{ if not ($.Scratch.Get "iconColor") }}
+          class="text-primary-400 pe-3 flex items-center"
+        {{ else }}
+          class="pe-3 flex items-center" 
+          style="color: {{ $.Scratch.Get "iconColor" }}"
+        {{ end }}
+        >
+        {{ partial "icon.html" ($.Scratch.Get "icon") }}
+      </span>
+
+      <span
+        {{ if not ($.Scratch.Get "textColor") }}
+          class="dark:text-neutral-300 alert-collapse-title"
+        {{ else }}
+          class="alert-collapse-title"
+          style="color: {{ $.Scratch.Get "textColor" }}"
+        {{ end }}
+        >
+        {{- $.Scratch.Get "title" | markdownify -}}
+      </span>
+      
+      <span class="alert-collapse-arrow">
+        {{ partial "icon.html" "chevron-down" }}
+      </span>
+    </div>
+  </summary>
+  
+  <div class="alert-collapse-content">
+    {{ .Inner | markdownify }}
+  </div>
+</details>
+
+<style>
+.alert-collapse-container {
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid;
+}
+
+/* 边框颜色 */
+.alert-collapse-container {
+  border-color: #e5e7eb;
+}
+
+.dark .alert-collapse-container {
+  border-color: #374151;
+}
+
+.alert-collapse-container:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.alert-collapse-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  outline: none;
+}
+
+.alert-collapse-summary::-webkit-details-marker {
+  display: none;
+}
+
+.alert-collapse-header {
+  margin: 0 !important;
+  position: relative;
+  padding-right: 3.5rem !important;
+  transition: all 0.3s ease;
+  border-radius: 8px 8px 0 0;
+}
+
+.alert-collapse-container:not([open]) .alert-collapse-header {
+  border-radius: 8px;
+}
+
+.alert-collapse-header:hover {
+  filter: brightness(0.98);
+}
+
+.dark .alert-collapse-header:hover {
+  filter: brightness(1.05);
+}
+
+.alert-collapse-container[open] .alert-collapse-header {
+  border-radius: 8px 8px 0 0;
+}
+
+.alert-collapse-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.alert-collapse-arrow {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: transform 0.3s ease;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alert-collapse-container[open] .alert-collapse-arrow {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* 内容区域 - 完全使用主题默认样式 */
+.alert-collapse-content {
+  padding: 1.5rem;
+  border-top: 1px solid;
+  animation: contentSlideDown 0.3s ease-out;
+  background: inherit;
+}
+
+/* 边框颜色 */
+.alert-collapse-content {
+  border-top-color: #e5e7eb;
+}
+
+.dark .alert-collapse-content {
+  border-top-color: #374151;
+}
+
+@keyframes contentSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  .alert-collapse-header {
+    padding: 1rem 3rem 1rem 1rem !important;
+  }
+  
+  .alert-collapse-content {
+    padding: 1.25rem;
+  }
+  
+  .alert-collapse-arrow {
+    right: 0.75rem;
+  }
+}
+
+/* 无障碍支持 */
+@media (prefers-reduced-motion: reduce) {
+  .alert-collapse-container,
+  .alert-collapse-arrow,
+  .alert-collapse-header {
+    transition: none;
+  }
+  
+  .alert-collapse-content {
+    animation: none;
+  }
+}
+
+/* 焦点样式 */
+.alert-collapse-summary:focus-visible .alert-collapse-header {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+</style>

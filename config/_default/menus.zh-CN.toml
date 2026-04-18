@@ -1,0 +1,88 @@
+# -- Main Menu --
+# The main menu is displayed in the header at the top of the page.
+# Acceptable parameters are name, pageRef, page, url, title, weight.
+# 
+# The simplest menu configuration is to provide:
+#   name = The name to be displayed for this menu link
+#   pageRef = The identifier of the page or section to link to
+#
+# By default the menu is ordered alphabetically. This can be
+# overridden by providing a weight value. The menu will then be
+# ordered by weight from lowest to highest.
+
+[[main]]
+ name = "文章"
+ pre = "post"
+ pageRef = "posts"
+ weight = 10
+
+[[main]]
+ name = "友链申请"
+ parent = "朋友"
+ pre = "link"
+ pageRef = "links"
+ weight = 20
+
+
+[[main]]
+ name = "朋友圈"
+ parent = "朋友"
+ pre = "CircleNodes"
+ url = "https://xyx404.github.io/link/"
+ weight = 20
+
+[[main]]
+ name = "友链查看"
+ parent = "朋友"
+ pre = "eye"
+ url = "https://xyx404.github.io/link/"
+ weight = 20
+
+[[main]]
+ name = "开往"
+ url = "https://www.travellings.cn/go.html"
+ pre = "train2"
+ weight = 20
+
+#[[main]]
+#  name = "example sub-menu 2"
+#  parent = "Parent"
+#  pageRef = "posts"
+#  weight = 20
+
+#[[subnavigation]]
+#  name = "An interesting topic"
+#  pageRef = "tags/interesting-topic"
+#  weight = 10
+
+#[[subnavigation]]
+# name = "开往"
+# pre = "link"
+# pageRef = ""
+# weight = 20
+
+#[[main]]
+#  name = "Categories"
+#  pageRef = "categories"
+#  weight = 20
+
+#[[main]]
+#  name = "Tags"
+#  pageRef = "tags"
+#  weight = 30
+
+
+# -- Footer Menu --
+# The footer menu is displayed at the bottom of the page, just before
+# the copyright notice. Configure as per the main menu above.
+
+
+[[footer]]
+  name = "Tags"
+  pageRef = "tags"
+  weight = 10
+
+[[footer]]
+  name = "Categories"
+  pageRef = "categories"
+  weight = 20

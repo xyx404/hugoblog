@@ -1,0 +1,28 @@
+{{ with .Site.Params.author.links }}
+  <div class="flex flex-wrap text-neutral-400 dark:text-neutral-500">
+    {{ range $links := . }}
+      {{ range $name, $url := $links }}
+        <a
+          class="px-1 hover:text-primary-700 dark:hover:text-primary-400"
+          href="{{ $url | safeURL }}"
+          target="_blank"
+          aria-label="{{ $name | title }}"
+          title="{{ $name | title }}"
+          rel="me noopener noreferrer"
+        >
+          <span class="inline-block align-text-bottom">
+            {{ if eq $name "luogu" }}
+              {{/* 使用阿里图标 */}}
+              <svg class="icon" aria-hidden="true">
+                <use xlink:href="#icon-luogu"></use>
+              </svg>
+            {{ else }}
+              {{/* 其他平台使用主题默认图标 */}}
+              {{ partial "icon.html" $name }}
+            {{ end }}
+          </span>
+        </a>
+      {{ end }}
+    {{ end }}
+  </div>
+{{ end }}

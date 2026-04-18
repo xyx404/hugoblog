@@ -1,0 +1,15 @@
+<div>
+    <div class="pagination__title">
+        <span class="pagination__title-h" style="font-size: 20px;"><i class="fa-solid fa-comments"></i>评论</span>
+        <hr />
+    </div>
+    <div id="tcomment"></div>
+    <script src="https://fastly.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.all.min.js"></script>
+    <script> twikoo.init({
+            envId: "https://twikoo.xyx404.dedyn.io/",  //这里填写自己的envId
+            el: "#tcomment",
+            lang: 'zh-CN',
+            region: '',  
+            path: window.TWIKOO_MAGIC_PATH||window.location.pathname,
+        }); </script>
+</div>
